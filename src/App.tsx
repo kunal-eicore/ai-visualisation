@@ -16,7 +16,7 @@ import { Definitions } from '@/routes/agents/Definitions'
 import { WorkflowEditor } from '@/routes/agents/WorkflowEditor'
 import { WorkflowList } from '@/routes/agents/WorkflowList'
 import { AgentSettingsScreen } from '@/routes/autonomous/agents/AgentSettingsScreen'
-import { Recommendations } from '@/routes/knowledge-graph/Recommendations'
+import { Recommendations } from '@/routes/context-graph/Recommendations'
 import { GroupHealthQuotation } from '@/routes/quotation/group-health/GroupHealthQuotation'
 
 export default function App() {
@@ -54,8 +54,10 @@ export default function App() {
         <Route path="agents/workflows/:id" element={<WorkflowEditor />} />
         <Route path="copilot" element={<Navigate to="/copilot/uw-agent" replace />} />
         <Route path="copilot/uw-agent" element={<UwAgent />} />
-        <Route path="knowledge-graph" element={<Navigate to="/knowledge-graph/recommendations" replace />} />
-        <Route path="knowledge-graph/recommendations" element={<Recommendations />} />
+        <Route path="context-graph" element={<Navigate to="/context-graph/recommendations" replace />} />
+        <Route path="context-graph/recommendations" element={<Recommendations />} />
+        {/* Renamed from Knowledge Graph; old links still land. */}
+        <Route path="knowledge-graph/*" element={<Navigate to="/context-graph/recommendations" replace />} />
         <Route path="*" element={<Navigate to="/overview" replace />} />
       </Route>
     </Routes>

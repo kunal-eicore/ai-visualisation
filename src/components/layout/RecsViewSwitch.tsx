@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { Chip } from '@/components/ui/Chip'
-import { RECS_VIEWS, recsViewFrom } from '@/routes/knowledge-graph/views'
+import { RECS_VIEWS, recsViewFrom } from '@/routes/context-graph/views'
 
 /**
  * Which of the two recommendation treatments the covers step shows. Held in

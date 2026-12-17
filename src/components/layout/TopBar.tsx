@@ -9,7 +9,7 @@ import { ModeSwitch } from './ModeSwitch'
 import { RunIndicator } from './RunIndicator'
 import { VersionSwitch } from './VersionSwitch'
 import { RecsViewSwitch } from './RecsViewSwitch'
-import { RECS_PATH } from '@/routes/knowledge-graph/views'
+import { RECS_PATH } from '@/routes/context-graph/views'
 import { AUTONOMOUS_PATH } from '@/routes/autonomous/modes'
 
 /**

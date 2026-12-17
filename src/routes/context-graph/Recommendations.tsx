@@ -4,8 +4,8 @@ import { CoverRecsProvider } from './coverRecs'
 import { recsViewFrom } from './views'
 
 /**
- * Knowledge Graph Recommendations: cover recommendations for group insurance
- * quotations, derived from the knowledge graph and historical quotations,
+ * Context Graph Recommendations: cover recommendations for group insurance
+ * quotations, derived from the context graph and historical quotations,
  * each one explainable back through the graph.
  *
  * The journey is the group health quotation itself, mounted here rather than

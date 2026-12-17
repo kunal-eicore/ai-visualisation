@@ -75,7 +75,7 @@ export function WhyPanel({
       </div>
 
       <PanelSection
-        title="Knowledge graph"
+        title="Context graph"
         aside={
           <span className="flex items-center gap-4 text-xs text-muted">
             <span className="flex items-center gap-1.5">

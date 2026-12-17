@@ -13,7 +13,7 @@ import { COVER_RECS, type CoverRec, type RecScope } from './data'
 /**
  * Cover recommendations on the Cover Details step.
  *
- * Present only where a route provides it — `/knowledge-graph/recommendations`
+ * Present only where a route provides it — `/context-graph/recommendations`
  * does, `/quotation/group-health` does not — so the shared step renders
  * exactly as before everywhere else.
  *

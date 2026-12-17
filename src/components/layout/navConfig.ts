@@ -72,10 +72,10 @@ export const PRIMARY_NAV: NavItem[] = [
     children: [{ label: 'UW Agent', to: '/copilot/uw-agent' }],
   },
   {
-    label: 'Knowledge Graph',
+    label: 'Context Graph',
     icon: Network,
-    to: '/knowledge-graph',
-    children: [{ label: 'Recommendations', to: '/knowledge-graph/recommendations' }],
+    to: '/context-graph',
+    children: [{ label: 'Recommendations', to: '/context-graph/recommendations' }],
   },
 ]
 

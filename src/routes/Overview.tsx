@@ -82,11 +82,11 @@ const IDEAS: Idea[] = [
     status: 'Built',
   },
   {
-    title: 'Knowledge Graph Recommendations',
+    title: 'Context Graph Recommendations',
     description:
-      'Cover recommendations for group insurance quotations, derived from the knowledge graph and historical quotations, each one traceable back through the graph.',
+      'Cover recommendations for group insurance quotations, derived from the context graph and historical quotations, each one traceable back through the graph.',
     icon: Network,
-    to: '/knowledge-graph/recommendations',
+    to: '/context-graph/recommendations',
     status: 'Idea',
   },
 ]

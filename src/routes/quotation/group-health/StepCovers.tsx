@@ -25,10 +25,10 @@ import {
   useCoverRecsView,
   withLimit,
   useRecStateOf,
-} from '@/routes/knowledge-graph/coverRecs'
-import { InlineRecMark, InlineRecValue, RecsBar } from '@/routes/knowledge-graph/RecParts'
-import { WhyPanel } from '@/routes/knowledge-graph/WhyPanel'
-import type { CoverRec } from '@/routes/knowledge-graph/data'
+} from '@/routes/context-graph/coverRecs'
+import { InlineRecMark, InlineRecValue, RecsBar } from '@/routes/context-graph/RecParts'
+import { WhyPanel } from '@/routes/context-graph/WhyPanel'
+import type { CoverRec } from '@/routes/context-graph/data'
 
 /**
  * Step 4 — Cover Details.
