@@ -47,7 +47,26 @@ export function Menu({
     if (!open || !anchor.current) return
     const place = () => {
       const r = anchor.current!.getBoundingClientRect()
-      setPos({ top: r.bottom + 4, left: align === 'left' ? r.left : r.right })
+      // Below the trigger when the list fits there; above it when it does
+      // not and there is more room above (the last rows of a long form);
+      // otherwise pinned inside the window. Sideways it starts at its
+      // aligned edge and is pushed back in when it would cross either side
+      // (a right-aligned menu on a left rail). Measured once the card exists;
+      // a list taller than the window scrolls inside the card.
+      const margin = 8
+      const h = Math.min(card.current?.offsetHeight ?? 0, window.innerHeight - margin * 2)
+      const w = card.current?.offsetWidth ?? 0
+      const below = r.bottom + 4
+      const above = r.top - 4 - h
+      const fitsBelow = below + h <= window.innerHeight - margin
+      const top = fitsBelow
+        ? below
+        : above >= margin
+          ? above
+          : Math.max(margin, window.innerHeight - margin - h)
+      const want = align === 'left' ? r.left : r.right - w
+      const left = Math.max(margin, Math.min(want, window.innerWidth - margin - w))
+      setPos({ top, left })
     }
     place()
     window.addEventListener('resize', place)
@@ -78,18 +97,18 @@ export function Menu({
       <span ref={anchor} className="inline-flex">
         {trigger({ open, toggle: () => setOpen((o) => !o) })}
       </span>
+      {/* Rendered hidden until placed, so the card can be measured first. */}
       {open &&
-        pos &&
         createPortal(
           <div
             ref={card}
             role="menu"
             aria-label={label}
-            style={{ top: pos.top, left: pos.left }}
-            className={cn(
-              'fixed z-50 min-w-[168px] rounded-lg border border-default bg-surface-card p-1 shadow-classic',
-              align === 'right' && '-translate-x-full',
-            )}
+            style={{
+              ...(pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0, visibility: 'hidden' }),
+              maxHeight: 'calc(100vh - 16px)',
+            }}
+            className="fixed z-50 min-w-[168px] overflow-y-auto rounded-lg border border-default bg-surface-card p-1 shadow-classic"
           >
             {items.map((item) => {
               const selected = value === item.key

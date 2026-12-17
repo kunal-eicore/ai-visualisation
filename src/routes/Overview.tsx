@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Bot, Cable, FlaskConical, GitCompareArrows, Network, Orbit, ScrollText, Target, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Bot, Cable, FlaskConical, GitCompareArrows, Network, Orbit, ScrollText, Target, Workflow, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 
@@ -55,6 +55,14 @@ const IDEAS: Idea[] = [
       'Intent-based workflows with little to no human intervention at any point.',
     icon: Orbit,
     to: '/autonomous',
+    status: 'Built',
+  },
+  {
+    title: 'Agents',
+    description:
+      'Define agents (role, task, number of copies, model, what they can reach and their guardrails), then chain them on a canvas where every handoff carries a condition, an output check and a fallback.',
+    icon: Workflow,
+    to: '/agents/definitions',
     status: 'Built',
   },
   {

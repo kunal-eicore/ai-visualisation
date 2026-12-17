@@ -1,4 +1,4 @@
-import { Bot, Cable, GitCompareArrows, Inbox, LayoutDashboard, Network, Orbit, ScrollText, type LucideIcon } from 'lucide-react'
+import { Bot, Cable, GitCompareArrows, Inbox, LayoutDashboard, Network, Orbit, ScrollText, Workflow, type LucideIcon } from 'lucide-react'
 
 export type NavChild = {
   label: string
@@ -54,6 +54,15 @@ export const PRIMARY_NAV: NavItem[] = [
     children: [
       { label: 'Underwriting', to: '/autonomous' },
       { label: 'Agent settings', to: '/autonomous/settings' },
+    ],
+  },
+  {
+    label: 'Agents',
+    icon: Workflow,
+    to: '/agents',
+    children: [
+      { label: 'Definitions', to: '/agents/definitions' },
+      { label: 'Workflows', to: '/agents/workflows', deep: true },
     ],
   },
   {

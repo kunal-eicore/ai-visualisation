@@ -1,12 +1,12 @@
 import { type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Lock, Minus, Plus } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
-import { Chip } from '@/components/ui/Chip'
 import { Switch } from '@/components/ui/Switch'
 import { ConnectorTile } from '@/components/workspace/ConnectorsMenu'
 import { RailRow } from '@/components/workspace/Shell'
 import { FIELD } from '@/components/workspace/field'
+import { ChipRow, FormGroup, FormPage, FormRow, Stepper } from '@/components/workspace/form'
 import { cn } from '@/lib/cn'
 import { CONNECTORS, KIND_LABEL, STATUS, type Connector } from '@/routes/harness/connectors/data'
 import { SelectMenu } from '../queue/Menu'
@@ -91,20 +91,6 @@ export function AgentSettingsScreen() {
 
 // ---------------------------------------------------------------- forms
 
-function Page({ title, eyebrow, trailing, children }: { title: string; eyebrow: string; trailing?: ReactNode; children: ReactNode }) {
-  return (
-    <div className="mx-auto flex max-w-[720px] flex-col gap-8 px-8 py-8">
-      <header className="flex items-center gap-4">
-        <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-subtle">{eyebrow}</p>
-          <h2 className="truncate text-xl font-semibold text-default">{title}</h2>
-        </div>
-        {trailing}
-      </header>
-      {children}
-    </div>
-  )
-}
 
 function AgentForm({
   agent,
@@ -116,7 +102,7 @@ function AgentForm({
   onChange: (patch: Partial<AgentConfig>) => void
 }) {
   return (
-    <Page
+    <FormPage
       title={agent.name}
       eyebrow={STAGES[stageIndexOf(agent.role)].label}
       trailing={
@@ -126,11 +112,11 @@ function AgentForm({
         </label>
       }
     >
-      <Group title="Work">
-        <Row label="Role" htmlFor="agent-role">
+      <FormGroup title="Work">
+        <FormRow label="Role" htmlFor="agent-role">
           <RoleMenu value={agent.role} onChange={(role) => onChange({ role })} />
-        </Row>
-        <Row label="Cases at once">
+        </FormRow>
+        <FormRow label="Cases at once">
           <Stepper
             value={agent.maxConcurrent}
             min={1}
@@ -138,15 +124,15 @@ function AgentForm({
             label="Cases at once"
             onChange={(maxConcurrent) => onChange({ maxConcurrent })}
           />
-        </Row>
-        <Row label="Approve before moving on">
+        </FormRow>
+        <FormRow label="Approve before moving on">
           <Switch
             checked={agent.humanApproval}
             onChange={() => onChange({ humanApproval: !agent.humanApproval })}
             label="Approve before moving on"
           />
-        </Row>
-        <Row label="Retries on tool failure">
+        </FormRow>
+        <FormRow label="Retries on tool failure">
           <ChipRow
             label="Retries on tool failure"
             options={RETRY_OPTIONS}
@@ -154,8 +140,8 @@ function AgentForm({
             format={(n) => String(n)}
             onChange={(retries) => onChange({ retries })}
           />
-        </Row>
-        <Row label="Timeout per case">
+        </FormRow>
+        <FormRow label="Timeout per case">
           <ChipRow
             label="Timeout per case"
             options={TIMEOUT_OPTIONS}
@@ -163,10 +149,10 @@ function AgentForm({
             format={(n) => `${n} min`}
             onChange={(timeoutMin) => onChange({ timeoutMin })}
           />
-        </Row>
-      </Group>
+        </FormRow>
+      </FormGroup>
 
-      <Group title="Instructions">
+      <FormGroup title="Instructions">
         <label className="sr-only" htmlFor="agent-instructions">
           Instructions
         </label>
@@ -177,9 +163,9 @@ function AgentForm({
           onChange={(e) => onChange({ instructions: e.target.value })}
           className={cn(FIELD, 'resize-y')}
         />
-      </Group>
+      </FormGroup>
 
-      <Group title="Connectors" aside={`${connectorsOf(settings, agent).length} of ${CONNECTORS.length}`}>
+      <FormGroup title="Connectors" aside={`${connectorsOf(settings, agent).length} of ${CONNECTORS.length}`}>
         <ul className="flex flex-col">
           {CONNECTORS.map((c) => {
             const shared = settings.global.includes(c.id)
@@ -204,15 +190,15 @@ function AgentForm({
             )
           })}
         </ul>
-      </Group>
-    </Page>
+      </FormGroup>
+    </FormPage>
   )
 }
 
 function GlobalForm({ settings, onToggle }: { settings: AgentSettings; onToggle: (id: string) => void }) {
   return (
-    <Page title="Shared connectors" eyebrow="Every agent">
-      <Group title="Connectors" aside={`${settings.global.length} of ${CONNECTORS.length}`}>
+    <FormPage title="Shared connectors" eyebrow="Every agent">
+      <FormGroup title="Connectors" aside={`${settings.global.length} of ${CONNECTORS.length}`}>
         <ul className="flex flex-col">
           {CONNECTORS.map((c) => (
             <ConnectorRow key={c.id} c={c}>
@@ -220,35 +206,14 @@ function GlobalForm({ settings, onToggle }: { settings: AgentSettings; onToggle:
             </ConnectorRow>
           ))}
         </ul>
-      </Group>
-    </Page>
+      </FormGroup>
+    </FormPage>
   )
 }
 
 // ------------------------------------------------------------ form parts
 
-function Group({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-1">
-      <div className="flex items-baseline justify-between border-b border-default pb-2">
-        <h3 className="text-sm font-semibold text-default">{title}</h3>
-        {aside && <span className="font-mono text-xs text-subtle">{aside}</span>}
-      </div>
-      <div className="flex flex-col pt-2">{children}</div>
-    </section>
-  )
-}
 
-function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
-  return (
-    <div className="grid min-h-12 grid-cols-[220px_minmax(0,1fr)] items-center gap-4 border-b border-subtle py-1.5 last:border-0">
-      <label htmlFor={htmlFor} className="text-sm text-default">
-        {label}
-      </label>
-      <div className="flex min-w-0 items-center">{children}</div>
-    </div>
-  )
-}
 
 function ConnectorRow({ c, children }: { c: Connector; children: ReactNode }) {
   const status = STATUS[c.status]
@@ -280,54 +245,4 @@ function RoleMenu({ value, onChange }: { value: StageId; onChange: (v: StageId) 
   )
 }
 
-function Stepper({
-  value,
-  min,
-  max,
-  label,
-  onChange,
-}: {
-  value: number
-  min: number
-  max: number
-  label: string
-  onChange: (n: number) => void
-}) {
-  const btn =
-    'inline-flex h-8 w-8 items-center justify-center text-default transition-colors duration-base hover:bg-surface-sunken focus-visible:outline-none focus-visible:shadow-focus disabled:cursor-not-allowed disabled:text-disabled disabled:hover:bg-transparent'
-  return (
-    <div role="group" aria-label={label} className="inline-flex items-center overflow-hidden rounded-md border border-strong">
-      <button type="button" aria-label="Fewer" disabled={value <= min} onClick={() => onChange(value - 1)} className={btn}>
-        <Minus aria-hidden className="h-3.5 w-3.5" />
-      </button>
-      <output aria-live="polite" className="w-10 border-x border-strong text-center font-mono text-sm leading-8 text-default">
-        {value}
-      </output>
-      <button type="button" aria-label="More" disabled={value >= max} onClick={() => onChange(value + 1)} className={btn}>
-        <Plus aria-hidden className="h-3.5 w-3.5" />
-      </button>
-    </div>
-  )
-}
 
-function ChipRow({
-  label,
-  options,
-  value,
-  format,
-  onChange,
-}: {
-  label: string
-  options: number[]
-  value: number
-  format: (n: number) => string
-  onChange: (n: number) => void
-}) {
-  return (
-    <div role="group" aria-label={label} className="flex gap-1.5">
-      {options.map((n) => (
-        <Chip key={n} label={format(n)} selected={value === n} onClick={() => onChange(n)} />
-      ))}
-    </div>
-  )
-}

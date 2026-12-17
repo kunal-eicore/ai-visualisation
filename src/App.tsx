@@ -12,6 +12,9 @@ import { UwAgent } from '@/routes/copilot/UwAgent'
 import { Harness } from '@/routes/harness/Harness'
 import { Connectors } from '@/routes/harness/connectors/Connectors'
 import { Autonomous } from '@/routes/autonomous/Autonomous'
+import { Definitions } from '@/routes/agents/Definitions'
+import { WorkflowEditor } from '@/routes/agents/WorkflowEditor'
+import { WorkflowList } from '@/routes/agents/WorkflowList'
 import { AgentSettingsScreen } from '@/routes/autonomous/agents/AgentSettingsScreen'
 import { Recommendations } from '@/routes/knowledge-graph/Recommendations'
 import { GroupHealthQuotation } from '@/routes/quotation/group-health/GroupHealthQuotation'
@@ -45,6 +48,10 @@ export default function App() {
         <Route path="quotation/group-health" element={<GroupHealthQuotation />} />
         <Route path="autonomous" element={<Autonomous />} />
         <Route path="autonomous/settings" element={<AgentSettingsScreen />} />
+        <Route path="agents" element={<Navigate to="/agents/definitions" replace />} />
+        <Route path="agents/definitions" element={<Definitions />} />
+        <Route path="agents/workflows" element={<WorkflowList />} />
+        <Route path="agents/workflows/:id" element={<WorkflowEditor />} />
         <Route path="copilot" element={<Navigate to="/copilot/uw-agent" replace />} />
         <Route path="copilot/uw-agent" element={<UwAgent />} />
         <Route path="knowledge-graph" element={<Navigate to="/knowledge-graph/recommendations" replace />} />

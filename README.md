@@ -21,6 +21,8 @@ npm run build    # lint:glyphs + tsc -b + vite build
 | `/harness/setup` | Pointing a tenant's own model accounts at our MCP, intelligence and semantic layers — bring your own key |
 | `/autonomous` | Fully Autonomous: four modes over the onebuzz underwriting queue. Manual (the queue), Hybrid (the queue, with steps handed to agents one case, a batch, or a standing automation at a time), Autonomous (agents run the whole line), Intent based (one box) |
 | `/autonomous/settings` | Agent settings shared by Hybrid and Autonomous: on/off, role, cases at once, approval, retries, timeout, instructions, connectors (per agent or shared) |
+| `/agents/definitions` | Agent definitions: role and task, number of agents (parallel copies) and tasks at once per copy, model (tool-capable, from connected providers), access to databases / pipelines / workflows / actions through Connectors, and guardrails (approval, retries, timeout, token and spend caps, minimum confidence, PII masking, blocked actions) |
+| `/agents/workflows` | Agent workflows: a list, and a React Flow canvas per workflow where agents are chained and each link carries a condition, an output check and a fallback. Edits land on a draft; Publish copies it over. A **Test** mode (`?mode=test`) runs a saved suite of queue cases through the draft (simulated, consistent: same draft, same result; see `routes/agents/test/engine.ts`) and shows each case's path, guardrail hits, cost/tokens/time and per-agent trace against an approved baseline |
 | `/copilot/uw-agent` | A chat window paired with the pricing surface it operates on, and the function calls between them |
 | `/quotation/group-health` | The Onebuzz group health quotation run, rebuilt as a seven-step walkthrough, runnable at four autonomy modes |
 

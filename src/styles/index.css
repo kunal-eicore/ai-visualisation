@@ -114,3 +114,33 @@
     }
   }
 }
+
+/* Agents workflow canvas (routes/agents). React Flow reads its colours from
+   these variables; they resolve through the token ramps, never hex. */
+.ag-canvas {
+  --ag-edge: theme('colors.neutral.600');
+  --ag-edge-selected: theme('colors.brand.600');
+}
+.ag-canvas .react-flow {
+  --xy-edge-stroke-default: var(--ag-edge);
+  --xy-edge-stroke-width-default: 1.5;
+  --xy-edge-stroke-selected-default: var(--ag-edge-selected);
+  --xy-connectionline-stroke-default: theme('colors.brand.500');
+  --xy-connectionline-stroke-width-default: 1.5;
+  --xy-handle-background-color-default: theme('colors.neutral.0');
+  --xy-handle-border-color-default: theme('colors.neutral.600');
+  --xy-background-pattern-dots-color-default: theme('colors.neutral.400');
+  background: transparent;
+}
+.ag-canvas .react-flow__edge.selected .react-flow__edge-path { stroke-width: 2; }
+.ag-canvas .react-flow__handle { width: 10px; height: 10px; border-width: 1.5px; }
+.ag-canvas .react-flow__handle.connectingto,
+.ag-canvas .react-flow__handle:hover {
+  background: theme('colors.brand.500');
+  border-color: theme('colors.brand.500');
+}
+.ag-canvas .react-flow__node:focus-visible { outline: none; }
+.ag-canvas .react-flow__node:focus-visible .ag-node { box-shadow: var(--tw-ring-inset, 0 0 0 0) , 0 0 0 3px theme('colors.brand.200'); }
+/* Test mode: the case's own links in brand, the rest faded. */
+.ag-canvas .react-flow__edge.ag-taken .react-flow__edge-path { stroke: var(--ag-edge-selected); stroke-width: 2; }
+.ag-canvas .react-flow__edge.ag-dim .react-flow__edge-path { stroke: theme('colors.neutral.400'); }
